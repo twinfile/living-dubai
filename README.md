@@ -29,7 +29,7 @@ npm run build
 npm start         # http://localhost:8787
 ```
 
-`.env.example` already sets `CITY=dubai`. No keys are needed. `npm run dev` gives hot reload on port 5173.
+`.env.example` already sets `CITY=dubai`. No keys are needed. Recommended keys to add later are listed in [cities/dubai/KEYS.md](cities/dubai/KEYS.md). `npm run dev` gives hot reload on port 5173.
 
 The bake needs [uv](https://docs.astral.sh/uv/), several GB of disk, and a few minutes. All of it runs on Linux and macOS, and on Windows inside WSL.
 
@@ -53,6 +53,8 @@ The records live in `cities/dubai/registry/` and `registry/engine.json`. Probe o
 Dubai feeds in use: weather at OMDB, the 48-hour forecast, CAMS air quality, Careem Bike, Open-Meteo marine sea level off the Creek, worldwide FIRMS fire detections, a Safecast watch, NOAA space weather, UAE public holidays, and mapped landmarks. NWS alerts, NEXRAD radar, AirNow monitors, USGS gauges and ACIS climate records cover the United States and stay off. Dubai Municipality tide gauges are not a public live feed.
 
 Worldwide feeds: aircraft, ships, Open-Meteo, sky, earthquakes and iNaturalist.
+
+Keys worth adding later, and the ones to skip, are in [cities/dubai/KEYS.md](cities/dubai/KEYS.md).
 
 Privacy: no named people, no 311 street addresses, no camera video.
 
