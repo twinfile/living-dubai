@@ -30,7 +30,11 @@
       "radar": { "west": 54.80, "south": 24.80, "east": 55.80, "north": 25.60 }
     },
     "space": { "auroraKp": 8 },
-    "holidays": { "country": "AE" }
+    "holidays": { "country": "AE" },
+    "internet": {
+      "ioda": { "entityType": "country", "entityCode": "AE", "name": "United Arab Emirates" },
+      "cloudflare": { "location": "AE", "match": "Dubai|United Arab Emirates|UAE" }
+    }
   },
   "units": "metric",
   "seasons": "evergreen",
