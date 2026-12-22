@@ -1,0 +1,54 @@
+# Data sources
+
+Generated 2026-12-22 15:28 UTC by `npm run registry` from the registry files. Do not edit by hand; edit the registry.
+
+**27 sources investigated.** 17 integrated with no credentials, 3 integrated but waiting for a key, 0 baked into the city, 0 verified but not integrated, 1 restricted by terms or access, 6 unavailable, 0 rejected.
+
+Classes: *live*, *near-real-time*, *scheduled*, *historical*, *static*, *simulated*. "Age" is how old the newest observation was when we last heard from the source. Full fields (endpoints, limits, licenses, caveats) are in the registry files and in the app under data sources.
+
+## Waiting for a key
+
+| Source | What it adds | To activate |
+|---|---|---|
+| Birds | JSON | EBIRD_API_KEY |
+| AIS Stream | AIS position and static messages over websocket | AISSTREAM_API_KEY (free at aisstream.io) |
+| AISHub data exchange | Latest vessel positions JSON | AISHUB_USERNAME (run and share an AIS receiver) |
+
+## Integrated (17)
+
+| Source | Provider | Class | State | Age | Response | License | Known limitations |
+|---|---|---|---|---|---|---|---|
+| [AQI, pollutants and UV](https://open-meteo.com/en/docs/air-quality-api) | CAMS via Open-Meteo | near-real-time | – | – | – | CAMS via Open-Meteo CC BY 4.0 | Model concentrations, not a municipal monitor. AirNow does not cover the UAE. |
+| [Live aircraft positions (adsb.fi, fallback adsb.lol)](https://github.com/adsbfi/opendata) | adsb.fi / adsb.lol | live | – | – | ~0.2 s HTTP, position a… | adsb.fi: personal, non-commercial use, must cite and link a… | PIA, LADD, military, government, police, medical and unowned rotorcraft are withheld. Private aircraft carry a salted id and no registratio… |
+| [UAE public holidays](https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays) | UAE Government public holiday list | scheduled | – | – | – | Public government holiday list | Islamic dates follow moon sighting. 2027 Islamic days in the adapter are expected dates until announced. |
+| [Dubai landmarks](https://www.openstreetmap.org/) | OpenStreetMap locations | static | – | – | – | Locations from OpenStreetMap (ODbL) | Points only. No live occupancy or ticket feed. |
+| [Earthquakes](https://earthquake.usgs.gov/fdsnws/event/1/) | USGS | live | – | – | 0.29 s | US Government work, public domain | Small events can appear hours later, after review. |
+| [FIRMS fire detections](https://firms.modaps.eosdis.nasa.gov/) | NASA FIRMS | near-real-time | – | – | – | NASA FIRMS public data; credit NASA FIRMS | Satellite hotspots, not confirmed fires. Low-confidence hits are dropped. |
+| [Wildlife seen in the last 48 h](https://api.inaturalist.org/v2/docs/) | iNaturalist | near-real-time | – | – | 0.69 to 1.2 s | per observation, mostly CC BY-NC | People excluded by taxon. Positions rounded to 100 m, obscured ones to 0.1 degree and kept obscured. No observer names; photos only when CC… |
+| [Safecast radiation](https://api.safecast.org/) | Safecast | live | – | – | – | CC0 | Pins appear only when a reading inside the city is recent. A city that rejects this source replaces the record. |
+| [Asteroid close approaches](https://ssd-api.jpl.nasa.gov/doc/cad.html) | NASA JPL CNEOS | scheduled | – | – | 0.36 to 0.64 s | US Government work, public domain | Sizes are a range inferred from brightness. |
+| [Kp, aurora, flares, solar wind](https://www.swpc.noaa.gov/products) | NOAA SWPC | live | – | – | – | US Government work, public domain | Aurora notices use the city's Kp threshold. Products may arrive as objects or as arrays of arrays. |
+| [Moon, planets, meteor showers, eclipses](https://www.imo.net/) | Computed (Meeus; JPL approximate elemen… | scheduled | – | – | – | own computation | Moon 0.02 degree, planets a few arcminutes; planet magnitudes rough. |
+| [Satellites overhead and ISS/Tiangong/Hubble passes](https://celestrak.org/NORAD/documentation/gp-data-formats.php) | CelesTrak + local SGP4 | live | – | – | 0.46 to 3.8 s | free, credit CelesTrak (as commonly published by the provid… | Basis is estimated. Near-Earth orbits only. Elements refreshed every 6 h (limit 1 per 2 h). Reboosts shift passes by seconds to minutes unt… |
+| [Careem Bike docks](https://github.com/MobilityData/gbfs/blob/master/systems.csv) | Careem Bike | live | – | – | – | Careem Bike GBFS; operator feed terms | The same Careem feed also lists Abu Dhabi stations; those outside the bounds are dropped. |
+| [Open Waters AIS](https://openwaters.io/api/ais/) | Open Waters | live | – | – | median 40 s, 90% under … | Free personal use, beta, no SLA. Volunteer-receiver data CC… | Depends on volunteer receivers near the harbor; one station supplies most positions. Aids to navigation and base stations are dropped. Boat… |
+| [Gulf water off Dubai Creek](https://open-meteo.com/en/docs/marine-weather-api) | Open-Meteo Marine | near-real-time | – | – | – | Open-Meteo CC BY 4.0 non-commercial | A marine model, not a harbour gauge. The scene still uses this level for Gulf and Creek water. |
+| [48 h forecast and 10 day history](https://open-meteo.com/en/docs) | Open-Meteo | scheduled | – | – | – | Open-Meteo CC BY 4.0 non-commercial | Forecast values are model output. US climate records are not used. |
+| [Current weather at Dubai International](https://aviationweather.gov/data/api/) | aviationweather.gov + Open-Meteo | live | – | – | – | aviationweather.gov public METAR; Open-Meteo CC BY 4.0, non… | NWS station pages do not cover the UAE. The newest METAR wins; Open-Meteo fills upper cloud, precipitation and dust. |
+
+## Restricted (1)
+
+| Source | Provider | Tested | Why |
+|---|---|---|---|
+| [RTA metro, tram and bus vehicle positions](https://www.dubaipulse.gov.ae/data/rta-public-transports/rta_gtfs-open) | Dubai Roads and Transport Authority | 2026-12-22: RTA uses GTFS-realtime for Google Maps. No public vehicle-position URL is documented. Dubai Pulse static GTFS require… | Live RTA vehicles stay off until a public GTFS-realtime feed is published. |
+
+## Unavailable (6)
+
+| Source | Provider | Tested | Why |
+|---|---|---|---|
+| [AirNow monitoring sites](https://docs.airnowapi.org/docs/HourlyDataFactSheet.pdf) | EPA AirNow | 2026-12-22: AirNow hourly files list US sites. Dubai bounds hold none. | The city adapter draws no AirNow pins. OpenAQ station reads need a key and are not used. |
+| [Daily climate normals](https://www.rcc-acis.org/docs_webservices.html) | NOAA ACIS | 2026-12-22: ACIS is a US station service. The city file names no normals station. | Skipped. No public daily climate-normal series for OMDB is wired here. |
+| [Dubai Municipality tide gauges](https://www.dm.gov.ae/survey-department/permanent-tidal-station/) | Dubai Municipality Survey Department | 2026-12-22: Municipality pages describe the gauge network. No public live JSON or CSV endpoint was found. NOAA CO-OPS has no stat… | Skipped until a documented live feed is published. |
+| [NEXRAD composite frames](https://mesonet.agron.iastate.edu/ogc/) | Iowa Environmental Mesonet | 2026-12-22: NEXRAD composites stop at the United States. Dubai is outside that mosaic. | The radar layer stays empty. |
+| [NWS local storm reports](https://mesonet.agron.iastate.edu/GIS/apps/rview/warnings.phtml) | Iowa Environmental Mesonet | 2026-12-22: The city file names no NWS storm offices, so the engine feed stays idle. | US spotter reports only. |
+| [NWS watches, warnings and advisories](https://www.weather.gov/documentation/services-web-api) | National Weather Service | 2026-12-22: HTTP 400: point 25.197,55.274 is out of bounds for api.weather.gov. | No UAE National Center of Meteorology machine feed is wired here. |
