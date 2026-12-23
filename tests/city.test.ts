@@ -119,7 +119,7 @@ describe('geometry', () => {
 });
 
 describe('city frame', () => {
-  it('covers the Creek, Palm Jumeirah, Dubai Marina and DXB', () => {
+  it.skipIf(CITY.id !== 'dubai')('covers the Creek, Palm Jumeirah, Dubai Marina and DXB', () => {
     const { south, west, north, east } = CITY.bounds;
     const inside = (lat: number, lon: number) => lat >= south && lat <= north && lon >= west && lon <= east;
     expect(inside(25.265, 55.31)).toBe(true);
