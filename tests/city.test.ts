@@ -127,6 +127,9 @@ describe('city frame', () => {
     expect(inside(25.0786, 55.1353)).toBe(true);
     expect(inside(25.0797, 55.122)).toBe(true);
     expect(inside(25.2515, 55.3667)).toBe(true);
+    expect(inside(25.247, 55.3)).toBe(true);
+    expect(inside(25.255, 55.325)).toBe(true);
+    expect(inside(24.992, 55.11)).toBe(true);
   });
 });
 
