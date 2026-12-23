@@ -6,6 +6,15 @@ Part of [Living World](https://world.pja.fyi), a globe of places other people ha
 
 **Build your own city:** [Start a city](docs/NEW_CITY.md). One folder holds the place; the worldwide bake builds its map from open data.
 
+![Downtown Dubai, the Creek and the Gulf coast as a 3D miniature](docs/media/skyline.jpg)
+
+| | |
+|---|---|
+| ![Downtown Dubai after dark](docs/media/night.jpg) | ![Dubai International Airport](docs/media/dxb.jpg) |
+| ![Dubai Creek](docs/media/creek.jpg) | ![Fog preview over Downtown Dubai](docs/media/fog.jpg) |
+| ![Dubai Marina](docs/media/marina.jpg) | ![Palm Jumeirah](docs/media/palm.jpg) |
+| ![Greater Dubai from the Creek to the Marina](docs/media/whole.jpg) | ![Downtown towers above the fountains](docs/media/downtown.jpg) |
+
 ## What it does
 
 - **A real place.** Buildings, streets, rail, Dubai Creek, Downtown, the Palm and DXB come from OpenStreetMap, Overture Maps and open elevation tiles, baked for Dubai from the Creek to the Marina.

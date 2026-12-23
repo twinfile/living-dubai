@@ -1,12 +1,32 @@
 {
   "osm": "https://download.geofabrik.de/asia/gcc-states-latest.osm.pbf",
-  "maxHeight": 850,
   "gtfs": [],
+  "maxHeight": 850,
   "landmarks": [
-    ["Burj Khalifa", "glass", 2],
-    ["Burj Al Arab", "modern", 9],
-    ["Museum of the Future", "modern", 0],
-    ["Dubai Frame", "structure", 1],
-    ["Ain Dubai|Dubai Eye", "structure", 9]
+    [
+      "Burj Khalifa",
+      "glass",
+      2
+    ],
+    [
+      "Burj Al Arab",
+      "modern",
+      9
+    ],
+    [
+      "Museum of the Future",
+      "modern",
+      0
+    ],
+    [
+      "Dubai Frame",
+      "structure",
+      1
+    ],
+    [
+      "Ain Dubai|Dubai Eye",
+      "structure",
+      9
+    ]
   ]
 }

@@ -1,0 +1,127 @@
+twinfile: 1
+kind: city
+id: dubai
+name: Dubai
+title: Living Dubai
+region: Dubai Creek, Downtown and the Gulf coast
+description: A miniature Dubai that runs on the real city's live data, from the Creek to the Palm.
+from: twinfile/gulf-city:0.1.0
+repo: https://github.com/twinfile/living-dubai
+place:
+  tz: Asia/Dubai
+  units: metric
+  seasons: evergreen
+  center: { lat: 25.1972, lon: 55.2744 }
+  bounds: { south: 24.85, west: 55.076, north: 25.377, east: 55.473 }
+  sea: [25.04, 55.08, 25.34, 55.38]
+  air: { lat: 25.25, lon: 55.37, nm: 40 }
+  airport:
+    icao: OMDB
+    iata: DXB
+    name: Dubai International
+    center: { lat: 25.2498, lon: 55.371 }
+    groundM: 19
+    geoidM: -32
+    runways:
+      - ["12L", 25.26462745666504, 55.35042190551758, "30R", 25.247709274291992, 55.38093185424805]
+      - ["12R", 25.252836227416992, 55.364376068115234, "30L", 25.235919952392578, 55.39488220214844]
+bake:
+  osm: https://download.geofabrik.de/asia/gcc-states-latest.osm.pbf
+  gtfs: []
+  maxHeight: 850
+  landmarks:
+    - match: Burj Khalifa
+      style: glass
+      tint: 2
+    - match: Burj Al Arab
+      style: modern
+      tint: 9
+    - match: Museum of the Future
+      style: modern
+      tint: 0
+    - match: Dubai Frame
+      style: structure
+      tint: 1
+    - match: Ain Dubai|Dubai Eye
+      style: structure
+      tint: 9
+feeds:
+  weather:
+    station: OMDB
+    airSource: CAMS model concentrations via Open-Meteo
+    radar: { south: 24.8, west: 54.8, north: 25.6, east: 55.8 }
+  space:
+    auroraKp: 8
+  holidays:
+    country: AE
+  internet:
+    ioda:
+      entityType: country
+      entityCode: AE
+      name: United Arab Emirates
+    cloudflare:
+      location: AE
+      match: Dubai|United Arab Emirates|UAE
+  water:
+    capability: marine-sea-level
+  bikes:
+    capability: bike-stations
+    system: careemBike
+    name: Careem Bike
+venues:
+  - { id: burj-khalifa, name: "Burj Khalifa", kind: landmark, lat: 25.197197, lon: 55.274376 }
+  - { id: dubai-mall, name: "Dubai Mall", kind: mall, lat: 25.1985, lon: 55.2796 }
+  - { id: museum-of-the-future, name: "Museum of the Future", kind: museum, lat: 25.2194, lon: 55.2819 }
+  - { id: dubai-frame, name: "Dubai Frame", kind: landmark, lat: 25.2355, lon: 55.3004 }
+  - { id: burj-al-arab, name: "Burj Al Arab", kind: landmark, lat: 25.1412, lon: 55.1853 }
+  - { id: ain-dubai, name: "Ain Dubai", kind: landmark, lat: 25.0797, lon: 55.122 }
+view:
+  open: { x: 80, z: 400, dist: 5600, az: 24, tilt: 28 }
+  openPhone: { x: 80, z: 500, dist: 7200, az: 24, tilt: 32 }
+places:
+  - { name: Downtown, x: 0, z: 0, dist: 2800, az: 22, tilt: 34 }
+  - { name: "Whole city", x: -1800, z: 800, dist: 36000, az: 10, tilt: 48 }
+  - { name: "Dubai Creek", x: 2298, z: -7300, dist: 2800, az: 200, tilt: 30 }
+  - { name: "Museum of the Future", x: 756, z: -2459, dist: 1800, az: 190, tilt: 28 }
+  - { name: "Dubai Frame", x: 2620, z: -4243, dist: 2000, az: 210, tilt: 28 }
+  - { name: "Jumeirah Beach", x: -3507, z: -842, dist: 2600, az: 250, tilt: 28 }
+  - { name: "Burj Al Arab", x: -8980, z: 6203, dist: 2400, az: 240, tilt: 28 }
+  - { name: "Palm Jumeirah", x: -13647, z: 9394, dist: 4200, az: 250, tilt: 30 }
+  - { name: "Dubai Marina", x: -13516, z: 12928, dist: 2800, az: 220, tilt: 30 }
+  - { name: DXB, x: 9735, z: -5826, dist: 5200, az: 280, tilt: 32 }
+labels:
+  water:
+    - ["Arabian Gulf", -12000, 4000, 36]
+    - ["Dubai Creek", 2800, -7600, 18]
+text:
+  bikeshare: Careem Bike
+  layers:
+    bikes: Careem Bike docks
+  picture: Downtown Dubai, the Creek and the Gulf coast as a 3D miniature
+  searchHint: Try “Burj Khalifa”, “Dubai Creek”, “Palm Jumeirah” or “DXB”.
+  more:
+    - Click a Careem Bike dock or the Gulf water card to see where it is and what it is doing.
+    - The water in the scene rises and falls with the Open-Meteo marine model for the Gulf off Dubai. Dubai Municipality tide gauges are not published as a live feed.
+    - Aircraft around Dubai International and vessels in the Gulf and the Creek come from the worldwide feeds, clipped to this city.
+    - RTA metro, tram and bus lines can be baked from static GTFS when a public zip is available. Live vehicle positions are not published.
+  buildingCore: "Footprint and height: OpenStreetMap and Overture Maps"
+  buildingRest: "Footprint: OpenStreetMap and Overture. Height from mapped values or estimated from the kind of building"
+  form: City form is open map and elevation data; colors, windows and trees are stylized.
+  credits:
+    - "City form: "
+    - - OpenStreetMap contributors
+      - https://www.openstreetmap.org/copyright
+    - ", Overture Maps Foundation, Terrain Tiles. Aircraft: "
+    - - adsb.fi
+      - https://adsb.fi/
+    - " and "
+    - - adsb.lol
+      - https://adsb.lol/
+    - " (ODbL). Weather and water: aviationweather.gov, "
+    - - Open-Meteo
+      - https://open-meteo.com/
+    - " (CC BY 4.0). Bikes: Careem Bike. Science: "
+    - - iNaturalist
+      - https://www.inaturalist.org/
+    - ", CelesTrak, NASA FIRMS, Safecast, NOAA SWPC. Holidays: UAE Government public holiday list. "
+  standing: An independent experiment. Not affiliated with or endorsed by the Government of Dubai, RTA, Careem or any data provider. Not for navigation, safety or travel decisions.

@@ -33,4 +33,4 @@ Most of these adapters are not wired yet. Adding the variable is the first step;
 
 ## No key needed
 
-These remain useful and public: OMDB and OMDW METAR and TAF, Open-Meteo weather, air and marine, Careem Bike GBFS, UAE holidays, FIRMS worldwide fire files, and UAE Agenda events. Expo City and Al Maktoum also need a southward bounds expansion and a rebake before those places appear on the map.
+These remain useful and public: OMDB and OMDW METAR and TAF, Open-Meteo weather, air and marine, Careem Bike GBFS, UAE holidays, FIRMS worldwide fire files, and UAE Agenda events. The city frame now reaches Expo City and Al Maktoum; those places appear on the map after a rebake.
