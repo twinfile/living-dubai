@@ -118,6 +118,18 @@ describe('geometry', () => {
   it('gives every switchable event a layer', () => { expect(layerOfEvent({ kind: 'sports', source: 'x' } as any)?.id).toBe('sports'); expect(new Set(LAYERS.map((l) => l.id)).size).toBe(LAYERS.length); });
 });
 
+describe('city frame', () => {
+  it('covers the Creek, Palm Jumeirah, Dubai Marina and DXB', () => {
+    const { south, west, north, east } = CITY.bounds;
+    const inside = (lat: number, lon: number) => lat >= south && lat <= north && lon >= west && lon <= east;
+    expect(inside(25.265, 55.31)).toBe(true);
+    expect(inside(25.1173, 55.1351)).toBe(true);
+    expect(inside(25.0786, 55.1353)).toBe(true);
+    expect(inside(25.0797, 55.122)).toBe(true);
+    expect(inside(25.2515, 55.3667)).toBe(true);
+  });
+});
+
 const city = tilesDir();
 // only when tiles are installed, and only if they are this city's
 describe.skipIf(!existsSync(city + '/meta.json') || tilesCity() !== CITY.id)('baked city', () => {
